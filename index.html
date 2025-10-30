@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Bed Allocation System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">HMS</div>
+    <h1>Hospital Bed Allocation System</h1>
+    <nav>
+      <span>Dashboard &gt; Bed Management &gt; Allocation System</span>
+      <div class="user-icons">
+        <span class="bell">&#128276;</span>
+        <span class="user">&#128100;</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <aside class="ward-management">
+      <h2>Ward Management</h2>
+      <ul>
+        <li>Emergency <span class="badge">24 beds</span></li>
+        <li>ICU <span class="badge">48 beds</span></li>
+        <li>General Medicine <span class="badge">156 beds</span></li>
+        <li>Surgery <span class="badge">98 beds</span></li>
+        <li>Pediatrics <span class="badge">72 beds</span></li>
+        <li>Maternity <span class="badge">52 beds</span></li>
+      </ul>
+
+      <div class="status-legend">
+        <h3>Status Legend</h3>
+        <ul>
+          <li><span class="dot available"></span> Available</li>
+          <li><span class="dot occupied"></span> Occupied</li>
+          <li><span class="dot maintenance"></span> Maintenance</li>
+          <li><span class="dot reserved"></span> Reserved</li>
+          <li><span class="dot cleaning"></span> Cleaning</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="dashboard">
+      <div class="stats">
+        <div><span>Total Beds</span><strong>450</strong></div>
+        <div><span>Available</span><strong id="availableCount">127</strong></div>
+        <div><span>Occupied</span><strong id="occupiedCount">298</strong></div>
+        <div><span>Reserved</span><strong id="reservedCount">25</strong></div>
+        <div><span>Occupancy Rate</span><strong>66.2%</strong></div>
+      </div>
+
+      <div class="allocation-grid">
+        <h3>Interactive Bed Allocation Grid</h3>
+
+        <div class="ward">
+          <strong>Emergency Ward</strong>
+          <div class="beds">
+            <span class="bed available">E101</span>
+            <span class="bed occupied">E102</span>
+            <span class="bed reserved">E103</span>
+            <span class="bed maintenance">E104</span>
+            <span class="bed cleaning">E105</span>
+          </div>
+        </div>
+
+        <div class="ward">
+          <strong>ICU Ward</strong>
+          <div class="beds">
+            <span class="bed occupied">I201</span>
+            <span class="bed occupied">I202</span>
+            <span class="bed available">I203</span>
+            <span class="bed reserved">I204</span>
+            <span class="bed maintenance">I205</span>
+          </div>
+        </div>
+
+        <div class="ward">
+          <strong>General Medicine</strong>
+          <div class="beds">
+            <span class="bed available">G301</span>
+            <span class="bed occupied">G302</span>
+            <span class="bed reserved">G303</span>
+            <span class="bed maintenance">G304</span>
+            <span class="bed cleaning">G305</span>
+          </div>
+        </div>
+
+        <div class="ward">
+          <strong>Surgery Ward</strong>
+          <div class="beds">
+            <span class="bed available">S401</span>
+            <span class="bed occupied">S402</span>
+            <span class="bed reserved">S403</span>
+            <span class="bed maintenance">S404</span>
+            <span class="bed cleaning">S405</span>
+          </div>
+        </div>
+
+        <div class="ward">
+          <strong>Pediatrics Ward</strong>
+          <div class="beds">
+            <span class="bed available">P501</span>
+            <span class="bed occupied">P502</span>
+            <span class="bed reserved">P503</span>
+            <span class="bed cleaning">P504</span>
+          </div>
+        </div>
+
+        <div class="ward">
+          <strong>Maternity Ward</strong>
+          <div class="beds">
+            <span class="bed available">M601</span>
+            <span class="bed occupied">M602</span>
+            <span class="bed reserved">M603</span>
+            <span class="bed maintenance">M604</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="algorithm-controls">
+        <h3>Graph Coloring Algorithm Controls</h3>
+        <div>
+          <label><input type="checkbox"> Gender Separation</label>
+          <label><input type="checkbox"> Isolation Requirements</label>
+          <label><input type="checkbox"> Equipment Needs</label>
+        </div>
+        <div>
+          <label>Priority Weight <input type="range" min="0" max="100" value="75"></label>
+          <label>Distance Factor <input type="range" min="0" max="100" value="60"></label>
+        </div>
+        <div>
+          <button onclick="runAlgorithm()">Run Algorithm</button>
+          <button onclick="autoAssign()">Auto-Assign</button>
+          <button onclick="resetAllocation()">Reset Allocation</button>
+        </div>
+      </div>
+
+      <footer>
+        <span class="system-online">System Online</span>
+        <span>Last Algorithm Run: 14:32:15</span>
+        <span>Next Maintenance: Room E105 - 16:00</span>
+        <span class="alerts">2 Critical Alerts</span>
+        <span class="pending">3 Pending Discharges</span>
+      </footer>
+    </section>
+
+    <aside class="patient-queue">
+      <h2>Patient Queue Management</h2>
+      <ul>
+        <li class="critical"><strong>Patient #P2024-001</strong><span>Emergency Ward Required</span><span>Cardiac Arrest - Immediate Care</span></li>
+        <li class="high"><strong>Patient #P2024-002</strong><span>ICU Required</span><span>Post-Surgery Monitoring</span></li>
+        <li class="medium"><strong>Patient #P2024-003</strong><span>General Medicine</span><span>Pneumonia Treatment</span></li>
+        <li class="ready"><strong>Patient #P2024-004</strong><span>Pediatrics</span><span>Routine Check-up</span></li>
+        <li class="high"><strong>Patient #P2024-005</strong><span>Maternity</span><span>Labor & Delivery</span></li>
+      </ul>
+      <div class="assignment-history">
+        <h3>Assignment History</h3>
+        <ul>
+          <li>P2024-000 → E108 <span class="assigned">Assigned</span></li>
+          <li>P2023-999 → I205 <span class="assigned">Assigned</span></li>
+          <li>P2023-998 → G303 <span class="assigned">Assigned</span></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

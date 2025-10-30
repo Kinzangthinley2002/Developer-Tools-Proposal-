@@ -1,0 +1,245 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: #f7f9fb;
+    color: #222;
+}
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+.logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #0078d4;
+}
+nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+nav > span {
+    display: inline-block;
+    background: #f0f4fa;
+    color: #0078d4;
+    border-radius: 1.5rem;
+    padding: 0.4rem 1.2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-right: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.user-icons span {
+    display: inline-block;
+    background: #f0f4fa;
+    color: #222;
+    border-radius: 50%;
+    padding: 0.5rem;
+    margin-left: 0.5rem;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: background 0.2s;
+}
+.user-icons span:hover {
+    background: #e0e7ef;
+}
+main {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+aside.ward-management {
+    width: 30%;
+    min-width: 250px;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+section.dashboard {
+    width: 40%;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+aside.patient-queue {
+    width: 30%;
+    min-width: 250px;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+aside.ward-management ul, aside.patient-queue ul {
+    list-style: none;
+    padding: 0;
+}
+aside.ward-management li {
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+.badge {
+    background: #e0e7ef;
+    color: #0078d4;
+    border-radius: 1rem;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.9rem;
+    margin-left: 0.5rem;
+}
+.status-legend ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+}
+.available { background: #34c759; }
+.occupied { background: #ff3b30; }
+.maintenance { background: #ffcc00; }
+.reserved { background: #0078d4; }
+.cleaning { background: #a259ff; }
+
+section.dashboard {
+    flex: 1;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1rem;
+}
+.stats div {
+    background: #f0f4fa;
+    padding: 1rem 2rem;
+    border-radius: 0.8rem;
+    text-align: center;
+    min-width: 120px;
+}
+.stats strong {
+    display: block;
+    font-size: 1.5rem;
+    margin-top: 0.3rem;
+}
+.allocation-grid .beds {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.5rem 0 1rem 0;
+}
+.bed {
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #fff;
+}
+.bed.available { background: #34c759; }
+.bed.occupied { background: #ff3b30; }
+.bed.maintenance { background: #ffcc00; color: #222; }
+.bed.reserved { background: #0078d4; }
+.bed.cleaning { background: #a259ff; }
+
+.algorithm-controls {
+    background: #f0f4fa;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    margin-top: 1rem;
+    min-height: 250px; /* Increased height */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.algorithm-controls label {
+    margin-right: 1.5rem;
+}
+.algorithm-controls button {
+    margin-right: 1rem;
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: #0078d4;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+}
+.algorithm-controls button:last-child {
+    background: #e0e0e0;
+    color: #222;
+}
+footer {
+    margin-top: 2rem;
+    display: flex;
+    gap: 2rem;
+    font-size: 0.95rem;
+    align-items: center;
+}
+.system-online {
+    color: #34c759;
+    font-weight: 500;
+}
+.alerts {
+    color: #ff3b30;
+    font-weight: 500;
+}
+.pending {
+    color: #ffcc00;
+    font-weight: 500;
+}
+
+aside.patient-queue ul li {
+    background: #f0f4fa;
+    border-radius: 0.7rem;
+    padding: 0.7rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.98rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+aside.patient-queue ul li.critical { border-left: 5px solid #ff3b30; }
+aside.patient-queue ul li.high { border-left: 5px solid #ffcc00; }
+aside.patient-queue ul li.medium { border-left: 5px solid #0078d4; }
+aside.patient-queue ul li.ready { border-left: 5px solid #34c759; }
+
+.assignment-history ul {
+    list-style: none;
+    padding: 0;
+}
+.assignment-history li {
+    margin-bottom: 0.5rem;
+}
+.assigned {
+    background: #34c759;
+    color: #fff;
+    border-radius: 0.5rem;
+    padding: 0.2rem 0.7rem;
+    margin-left: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.bed {
+  transition: background 0.3s ease;
+  cursor: pointer;
+}
